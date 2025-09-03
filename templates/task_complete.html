@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Complete Task - FleetMaintain Pro{% endblock %}
+{% block content %}
+<style>.parts-grid{display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center}</style>
+<div class="container-fluid py-2">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h3 class="mb-0">Complete Task #{{ task.id }} – {{ task.vehicle.vehicle_id }}</h3>
+        <a href="{{ url_for('technician_tasks', tech_id=task.assigned_technician_id) }}" class="btn btn-outline-secondary">Back</a>
+    </div>
+
+    
+
+    <form action="" method="post" enctype="multipart/form-data" class="card p-3">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Before Photo</label>
+                <input type="file" accept="image/*" name="before_photo" class="form-control" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">After Photo</label>
+                <input type="file" accept="image/*" name="after_photo" class="form-control" required />
+            </div>
+            <div class="col-12">
+                <label class="form-label">Parts Used</label>
+                <div class="parts-grid">
+                    {% for part in parts_catalog %}
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="parts" value="{{ part }}" id="p{{ loop.index }}">
+                            <label class="form-check-label" for="p{{ loop.index }}">{{ part }}</label>
+                        </div>
+                        <input type="number" name="qty_{{ loop.index0 }}" class="form-control" min="0" placeholder="Qty" />
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Signature (type full name)</label>
+                <input type="text" name="signature" class="form-control" placeholder="Technician Name" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Notes</label>
+                <input type="text" name="notes" class="form-control" placeholder="Optional" />
+            </div>
+        </div>
+        <div class="mt-3">
+            <button class="btn btn-success">Mark as Completed</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+

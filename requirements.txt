@@ -1,0 +1,7 @@
+flask
+sqlalchemy
+werkzeug
+python-dateutil
+google-generativeai
+apscheduler
+psycopg2-binary

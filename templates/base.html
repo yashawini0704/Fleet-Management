@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1e40af" />
+  <meta name="description" content="Advanced Fleet Maintenance Management System" />
+  
+  <title>{% block title %}FleetMaintain Pro{% endblock %}</title>
+  
+  <!-- Preload critical resources -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  
+  <!-- Modern fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap and icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <style>
+    /* Modern CSS Custom Properties */
+    :root {
+      /* Brand Colors - Enhanced */
+      --brand-primary: #1e40af;
+      --brand-secondary: #2563eb;
+      --brand-tertiary: #3b82f6;
+      --brand-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --brand-gradient-hover: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+      
+      /* Surface Colors */
+      --surface-primary: #ffffff;
+      --surface-secondary: #f8fafc;
+      --surface-elevated: rgba(255, 255, 255, 0.95);
+      --surface-glass: rgba(255, 255, 255, 0.85);
+      
+      /* Background System */
+      --bg-primary: #f1f5f9;
+      --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      --bg-pattern: radial-gradient(circle at 25% 25%, rgba(99, 102, 241, 0.05) 0%, transparent 50%);
+      
+      /* Text Colors */
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --text-inverse: #ffffff;
+      
+      /* Shadows and Effects */
+      --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.1);
+      --shadow-xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+      
+      /* Border Radius System */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-full: 9999px;
+      
+      /* Animation Curves */
+      --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+      --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      
+      /* Glassmorphism Properties */
+      --glass-bg: rgba(255, 255, 255, 0.1);
+      --glass-border: rgba(255, 255, 255, 0.2);
+      --glass-blur: blur(20px);
+    }
+    
+    /* Dark mode support */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-primary: #0f172a;
+        --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        --surface-primary: #1e293b;
+        --surface-secondary: #334155;
+        --text-primary: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+      }
+    }
+    
+    /* Base Styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    
+    html {
+      height: 100%;
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      height: 100%;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    
+    /* Add subtle pattern overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-pattern);
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    /* Enhanced Navigation */
+    .app-nav {
+      background: var(--surface-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 1rem 0;
+      box-shadow: var(--shadow-glass);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.3s var(--ease-out-cubic);
+    }
+    
+    .app-nav.scrolled {
+      background: var(--surface-elevated);
+      backdrop-filter: blur(30px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .app-brand {
+      color: var(--brand-primary);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      position: relative;
+      transition: all 0.3s var(--ease-out-cubic);
+    }
+    
+    .app-brand::before {
+      content: '🚗';
+      margin-right: 0.5rem;
+      font-size: 1.2em;
+      transition: transform 0.3s var(--ease-spring);
+    }
+    
+    .app-brand:hover {
+      color: var(--brand-secondary);
+      transform: translateY(-1px);
+    }
+    
+    .app-brand:hover::before {
+      transform: rotate(10deg) scale(1.1);
+    }
+    
+    /* Enhanced Navigation Links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .app-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-lg);
+      position: relative;
+      transition: all 0.3s var(--ease-out-cubic);
+      overflow: hidden;
+    }
+    
+    .app-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--brand-gradient);
+      opacity: 0;
+      transition: opacity 0.3s var(--ease-out-cubic);
+      z-index: -1;
+    }
+    
+    .app-link:hover {
+      color: var(--text-inverse);
+      transform: translateY(-2px);
+    }
+    
+    .app-link:hover::before {
+      opacity: 1;
+    }
+    
+    .app-link.active {
+      color: var(--text-inverse);
+      background: var(--brand-gradient);
+      box-shadow: var(--shadow-md);
+    }
+    
+    /* Enhanced Logout Button */
+    .btn-logout {
+      background: transparent;
+      border: 2px solid var(--brand-primary);
+      color: var(--brand-primary);
+      font-weight: 600;
+      padding: 0.6rem 1.5rem;
+      border-radius: var(--radius-full);
+      transition: all 0.3s var(--ease-out-cubic);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-logout::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--brand-gradient);
+      transition: left 0.3s var(--ease-out-cubic);
+      z-index: -1;
+    }
+    
+    .btn-logout:hover {
+      color: var(--text-inverse);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .btn-logout:hover::before {
+      left: 0;
+    }
+    
+    /* Main Content Container */
+    .page-container {
+      padding: 2rem 0;
+      min-height: calc(100vh - 80px);
+      position: relative;
+    }
+    
+    /* Enhanced Alert System */
+    .alert-system {
+      position: fixed;
+      top: 100px;
+      right: 2rem;
+      z-index: 1050;
+      max-width: 400px;
+      pointer-events: none;
+    }
+    
+    .alert-modern {
+      background: var(--surface-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-xl);
+      animation: slideInRight 0.5s var(--ease-spring);
+      pointer-events: auto;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .alert-modern::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--brand-gradient);
+    }
+    
+    .alert-modern.alert-success::before {
+      background: linear-gradient(135deg, #10b981, #059669);
+    }
+    
+    .alert-modern.alert-warning::before {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+    }
+    
+    .alert-modern.alert-danger::before {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+    }
+    
+    .alert-modern .alert-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: var(--radius-full);
+      margin-right: 0.75rem;
+      background: var(--brand-gradient);
+      color: var(--text-inverse);
+      font-size: 0.875rem;
+    }
+    
+    .alert-modern .btn-close {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.25rem;
+      padding: 0.25rem;
+      border-radius: var(--radius-sm);
+      transition: all 0.2s var(--ease-out-cubic);
+    }
+    
+    .alert-modern .btn-close:hover {
+      background: rgba(0, 0, 0, 0.1);
+      color: var(--text-primary);
+    }
+    
+    /* Card System */
+    .card-elevated {
+      background: var(--surface-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      transition: all 0.3s var(--ease-out-cubic);
+    }
+    
+    .card-elevated:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-xl);
+    }
+    
+    /* Mobile Navigation */
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: var(--glass-blur);
+        flex-direction: column;
+        padding: 2rem;
+        transform: translateX(-100%);
+        transition: transform 0.3s var(--ease-out-cubic);
+        z-index: 999;
+        box-shadow: var(--shadow-lg);
+      }
+      
+      .nav-links.active {
+        transform: translateX(0);
+      }
+      
+      .nav-links .app-link {
+        width: 100%;
+        margin-bottom: 0.5rem;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(0, 0, 0, 0.1);
+      }
+      
+      .mobile-menu-toggle {
+        display: block;
+        background: rgba(255, 255, 255, 0.9);
+        border: 2px solid var(--brand-primary);
+        color: var(--brand-primary);
+        font-size: 1.2rem;
+        padding: 0.5rem;
+        border-radius: var(--radius-md);
+        transition: all 0.3s var(--ease-out-cubic);
+      }
+      
+      .mobile-menu-toggle:hover {
+        background: var(--brand-primary);
+        color: white;
+      }
+      
+      .alert-system {
+        right: 1rem;
+        left: 1rem;
+        max-width: none;
+      }
+    }
+    
+    @media (min-width: 769px) {
+      .mobile-menu-toggle {
+        display: none;
+      }
+    }
+    
+    /* Animations */
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(100px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .fade-in-up {
+      animation: fadeInUp 0.6s var(--ease-out-cubic);
+    }
+    
+    /* Utility Classes */
+    .text-gradient {
+      background: var(--brand-gradient);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    
+    .glass-effect {
+      background: var(--surface-glass);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+    }
+    
+    /* Loading States */
+    .loading-skeleton {
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      background-size: 200px 100%;
+      background-repeat: no-repeat;
+      animation: loading 1.5s infinite;
+    }
+    
+    @keyframes loading {
+      0% { background-position: -200px 0; }
+      100% { background-position: calc(200px + 100%) 0; }
+    }
+    
+    /* Focus States for Accessibility */
+    .app-link:focus,
+    .btn-logout:focus {
+      outline: 2px solid var(--brand-primary);
+      outline-offset: 2px;
+    }
+    
+    /* High contrast mode support */
+    @media (prefers-contrast: high) {
+      :root {
+        --shadow-lg: 0 0 0 2px currentColor;
+        --glass-bg: var(--surface-primary);
+        --glass-border: currentColor;
+      }
+    }
+    
+    /* Reduce motion for accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Enhanced Navigation -->
+  <nav class="app-nav" id="mainNav">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="{{ url_for('home_redirect') }}" class="app-brand">
+          FleetMaintain Pro
+        </a>
+        
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle d-lg-none" type="button" id="mobileMenuToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        
+        <!-- Navigation Links -->
+        <div class="nav-links" id="navLinks">
+          {% if user_role == 'admin' %}
+            <a class="app-link" href="{{ url_for('admin_dashboard') }}" data-page="dashboard">
+              <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+            </a>
+            <a class="app-link" href="{{ url_for('admin_fleet') }}" data-page="fleet">
+              <i class="fas fa-truck me-1"></i>Fleet
+            </a>
+            <a class="app-link" href="{{ url_for('admin_task_generation') }}" data-page="generation">
+              <i class="fas fa-cogs me-1"></i>Generation
+            </a>
+            <a class="app-link" href="{{ url_for('admin_task_assignments') }}" data-page="assignments">
+              <i class="fas fa-tasks me-1"></i>Assignments
+            </a>
+            <a class="app-link" href="{{ url_for('admin_settings') }}" data-page="settings">
+              <i class="fas fa-sliders-h me-1"></i>Settings
+            </a>
+          {% elif user_role == 'technician' %}
+            <a class="app-link" href="{{ url_for('technician_home') }}" data-page="tasks">
+              <i class="fas fa-wrench me-1"></i>My Tasks
+            </a>
+          {% endif %}
+          
+          <a href="{{ url_for('logout') }}" class="btn btn-logout ms-3">
+            <i class="fas fa-sign-out-alt me-1"></i>Logout
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Enhanced Alert System -->
+  <div class="alert-system" id="alertSystem">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert-modern alert-{{ 'danger' if category == 'error' else 'warning' if category == 'warning' else 'success' if category == 'success' else 'info' }}" role="alert">
+            <div class="d-flex align-items-start">
+              <div class="alert-icon">
+                {% if category == 'success' %}
+                  <i class="fas fa-check"></i>
+                {% elif category == 'warning' %}
+                  <i class="fas fa-exclamation-triangle"></i>
+                {% elif category == 'error' %}
+                  <i class="fas fa-times-circle"></i>
+                {% else %}
+                  <i class="fas fa-info-circle"></i>
+                {% endif %}
+              </div>
+              <div class="flex-grow-1">
+                <div class="fw-semibold mb-1">
+                  {% if category == 'success' %}Success!
+                  {% elif category == 'warning' %}Warning!
+                  {% elif category == 'error' %}Error!
+                  {% else %}Info
+                  {% endif %}
+                </div>
+                <div class="small">{{ message }}</div>
+              </div>
+              <button type="button" class="btn-close" aria-label="Close" onclick="this.parentElement.parentElement.remove()">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <!-- Main Content -->
+  <main class="container-fluid page-container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Enhanced JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Enhanced Navigation Functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const nav = document.getElementById('mainNav');
+      const mobileToggle = document.getElementById('mobileMenuToggle');
+      const navLinks = document.getElementById('navLinks');
+      const appLinks = document.querySelectorAll('.app-link');
+      
+      // Scroll effect for navigation
+      let lastScrollTop = 0;
+      window.addEventListener('scroll', function() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        
+        if (scrollTop > 50) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+        
+        lastScrollTop = scrollTop;
+      });
+      
+      // Mobile menu toggle
+      if (mobileToggle && navLinks) {
+        mobileToggle.addEventListener('click', function() {
+          navLinks.classList.toggle('active');
+          const icon = this.querySelector('i');
+          
+          if (navLinks.classList.contains('active')) {
+            icon.className = 'fas fa-times';
+          } else {
+            icon.className = 'fas fa-bars';
+          }
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+          if (!nav.contains(e.target)) {
+            navLinks.classList.remove('active');
+            mobileToggle.querySelector('i').className = 'fas fa-bars';
+          }
+        });
+      }
+      
+      // Active page highlighting
+      const currentPage = window.location.pathname;
+      appLinks.forEach(link => {
+        if (currentPage.includes(link.getAttribute('href'))) {
+          link.classList.add('active');
+        }
+      });
+      
+      // Auto-dismiss alerts after 5 seconds
+      const alerts = document.querySelectorAll('.alert-modern');
+      alerts.forEach(alert => {
+        setTimeout(() => {
+          if (alert.parentNode) {
+            alert.style.animation = 'slideInRight 0.3s reverse';
+            setTimeout(() => alert.remove(), 300);
+          }
+        }, 5000);
+      });
+      
+      // Enhanced keyboard navigation
+      document.addEventListener('keydown', function(e) {
+        // Alt + M to toggle mobile menu
+        if (e.altKey && e.key === 'm') {
+          e.preventDefault();
+          if (mobileToggle) mobileToggle.click();
+        }
+        
+        // Escape to close mobile menu
+        if (e.key === 'Escape' && navLinks && navLinks.classList.contains('active')) {
+          navLinks.classList.remove('active');
+          if (mobileToggle) mobileToggle.querySelector('i').className = 'fas fa-bars';
+        }
+      });
+      
+      // Progressive enhancement for animations
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (!prefersReducedMotion.matches) {
+        // Add entrance animations to main content
+        const mainContent = document.querySelector('.page-container');
+        if (mainContent) {
+          mainContent.classList.add('fade-in-up');
+        }
+      }
+      
+      // Performance monitoring
+      if ('performance' in window) {
+        window.addEventListener('load', function() {
+          const perfData = performance.getEntriesByType('navigation')[0];
+          console.log(`Page loaded in ${Math.round(perfData.loadEventEnd - perfData.fetchStart)}ms`);
+        });
+      }
+    });
+    
+    // Utility functions for enhanced functionality
+    window.FleetUI = {
+      showAlert: function(message, type = 'info', duration = 5000) {
+        const alertSystem = document.getElementById('alertSystem');
+        const alertId = 'alert-' + Date.now();
+        
+        const iconMap = {
+          success: 'fas fa-check',
+          warning: 'fas fa-exclamation-triangle',
+          error: 'fas fa-times-circle',
+          info: 'fas fa-info-circle'
+        };
+        
+        const alert = document.createElement('div');
+        alert.id = alertId;
+        alert.className = `alert-modern alert-${type === 'error' ? 'danger' : type}`;
+        alert.innerHTML = `
+          <div class="d-flex align-items-start">
+            <div class="alert-icon">
+              <i class="${iconMap[type] || iconMap.info}"></i>
+            </div>
+            <div class="flex-grow-1">
+              <div class="small">${message}</div>
+            </div>
+            <button type="button" class="btn-close" onclick="document.getElementById('${alertId}').remove()">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        `;
+        
+        alertSystem.appendChild(alert);
+        
+        if (duration > 0) {
+          setTimeout(() => {
+            if (alert.parentNode) alert.remove();
+          }, duration);
+        }
+      },
+      
+      setLoading: function(element, isLoading) {
+        if (isLoading) {
+          element.classList.add('loading-skeleton');
+          element.style.pointerEvents = 'none';
+        } else {
+          element.classList.remove('loading-skeleton');
+          element.style.pointerEvents = '';
+        }
+      },
+      
+      smoothScrollTo: function(target) {
+        const element = typeof target === 'string' ? document.querySelector(target) : target;
+        if (element) {
+          element.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      }
+    };
+  </script>
+  
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

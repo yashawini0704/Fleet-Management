@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Task Generation - FleetMaintain Pro{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h3 class="mb-0">Task Generation</h3>
+  <form method="post" action="{{ url_for('generate_tasks_route') }}">
+    <button class="btn btn-primary"><i class="fas fa-plus-circle me-2"></i>Generate Next 30 Days</button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <h6 class="text-muted">Upcoming schedule preview (next 30 days)</h6>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr><th>Vehicle</th><th>Depot</th><th>Interval</th><th>Next Due Dates</th></tr>
+        </thead>
+        <tbody>
+          {% for v, dates in preview %}
+          <tr>
+            <td>{{ v.vehicle_id }} ({{ v.vehicle_type }})</td>
+            <td>{{ v.depot }}</td>
+            <td>{{ v.service_interval }}</td>
+            <td>
+              {% for d in dates %}
+                <span class="badge bg-secondary mb-1">{{ d }}</span>
+              {% endfor %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+

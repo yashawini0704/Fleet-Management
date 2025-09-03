@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Settings - FleetMaintain Pro{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-3">
+  <h3 class="mb-0">Admin Settings</h3>
+</div>
+
+<div class="card">
+  <div class="card-body">
+    <h6 class="text-muted">Danger Zone</h6>
+    <p class="mb-2">Reinitialize the database: recreates tables, seeds vehicles/technicians, and regenerates user credentials for all technicians.</p>
+    <form method="post" action="{{ url_for('init_db_route') }}" onsubmit="return confirm('This will reset data. Continue?')">
+      <button class="btn btn-danger"><i class="fas fa-database me-2"></i>Reinitialize Database</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+
