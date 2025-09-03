@@ -33,8 +33,8 @@
       /* Surface Colors */
       --surface-primary: #ffffff;
       --surface-secondary: #f8fafc;
-      --surface-elevated: rgba(255, 255, 255, 0.95);
-      --surface-glass: rgba(255, 255, 255, 0.85);
+      --surface-elevated: #ffffff;
+      --surface-glass: #ffffff;
       
       /* Background System */
       --bg-primary: #f1f5f9;
@@ -46,6 +46,7 @@
       --text-secondary: #475569;
       --text-muted: #64748b;
       --text-inverse: #ffffff;
+      --nav-text: #000000;
       
       /* Shadows and Effects */
       --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
@@ -65,11 +66,6 @@
       --ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
       --ease-in-out-cubic: cubic-bezier(0.65, 0, 0.35, 1);
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-      
-      /* Glassmorphism Properties */
-      --glass-bg: rgba(255, 255, 255, 0.1);
-      --glass-border: rgba(255, 255, 255, 0.2);
-      --glass-blur: blur(20px);
     }
     
     /* Dark mode support */
@@ -82,6 +78,8 @@
         --text-primary: #f1f5f9;
         --text-secondary: #cbd5e1;
         --text-muted: #94a3b8;
+        --surface-glass: #ffffff;
+        --nav-text: #000000;
       }
     }
     
@@ -120,14 +118,12 @@
       z-index: -1;
     }
     
-    /* Enhanced Navigation */
+    /* Enhanced Navigation - Always White Background */
     .app-nav {
-      background: var(--surface-glass);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border-bottom: 1px solid var(--glass-border);
+      background: #ffffff !important;
+      border-bottom: 1px solid #e5e7eb;
       padding: 1rem 0;
-      box-shadow: var(--shadow-glass);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
       position: sticky;
       top: 0;
       z-index: 1000;
@@ -135,9 +131,8 @@
     }
     
     .app-nav.scrolled {
-      background: var(--surface-elevated);
-      backdrop-filter: blur(30px);
-      box-shadow: var(--shadow-lg);
+      background: #ffffff !important;
+      box-shadow: 0 10px 25px -3px rgba(0, 0, 0, 0.1);
     }
     
     .app-brand {
@@ -173,8 +168,9 @@
       gap: 0.5rem;
     }
     
+    /* Navigation links with black text always */
     .app-link {
-      color: var(--text-secondary);
+      color: #000000 !important;
       text-decoration: none;
       font-weight: 500;
       font-size: 0.95rem;
@@ -182,70 +178,86 @@
       border-radius: var(--radius-lg);
       position: relative;
       transition: all 0.3s var(--ease-out-cubic);
-      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
     
-    .app-link::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: var(--brand-gradient);
-      opacity: 0;
-      transition: opacity 0.3s var(--ease-out-cubic);
-      z-index: -1;
+    .app-link i {
+      color: #000000 !important;
+      font-size: 1rem;
+      transition: all 0.3s var(--ease-out-cubic);
     }
     
+    /* Hover states - keep text black */
     .app-link:hover {
-      color: var(--text-inverse);
-      transform: translateY(-2px);
+      color: #000000 !important;
+      background-color: #f3f4f6;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
     }
     
-    .app-link:hover::before {
-      opacity: 1;
+    .app-link:hover i {
+      color: #000000 !important;
     }
     
+    /* Active state - keep text black */
     .app-link.active {
-      color: var(--text-inverse);
-      background: var(--brand-gradient);
-      box-shadow: var(--shadow-md);
+      color: #000000 !important;
+      background-color: #e5e7eb;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .app-link.active i {
+      color: #000000 !important;
     }
     
     /* Enhanced Logout Button */
     .btn-logout {
       background: transparent;
       border: 2px solid var(--brand-primary);
-      color: var(--brand-primary);
+      color: var(--brand-primary) !important;
       font-weight: 600;
       padding: 0.6rem 1.5rem;
       border-radius: var(--radius-full);
       transition: all 0.3s var(--ease-out-cubic);
-      position: relative;
-      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
     }
     
-    .btn-logout::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: var(--brand-gradient);
-      transition: left 0.3s var(--ease-out-cubic);
-      z-index: -1;
+    .btn-logout i {
+      color: var(--brand-primary) !important;
+      transition: color 0.3s var(--ease-out-cubic);
     }
     
     .btn-logout:hover {
-      color: var(--text-inverse);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-lg);
+      background: var(--brand-primary);
+      color: #ffffff !important;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
     }
     
-    .btn-logout:hover::before {
-      left: 0;
+    .btn-logout:hover i {
+      color: #ffffff !important;
+    }
+    
+    /* Mobile Menu Toggle */
+    .mobile-menu-toggle {
+      display: none;
+      background: #ffffff;
+      border: 2px solid var(--brand-primary);
+      color: var(--brand-primary);
+      font-size: 1.2rem;
+      padding: 0.5rem;
+      border-radius: var(--radius-md);
+      transition: all 0.3s var(--ease-out-cubic);
+    }
+    
+    .mobile-menu-toggle:hover {
+      background: var(--brand-primary);
+      color: #ffffff;
     }
     
     /* Main Content Container */
@@ -266,10 +278,8 @@
     }
     
     .alert-modern {
-      background: var(--surface-glass);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-border);
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
       border-radius: var(--radius-lg);
       padding: 1.25rem 1.5rem;
       margin-bottom: 1rem;
@@ -278,6 +288,11 @@
       pointer-events: auto;
       position: relative;
       overflow: hidden;
+    }
+    /* Ensure toast text is always black */
+    .alert-modern .flex-grow-1,
+    .alert-modern .flex-grow-1 * {
+      color: #000000 !important;
     }
     
     .alert-modern::before {
@@ -311,14 +326,14 @@
       border-radius: var(--radius-full);
       margin-right: 0.75rem;
       background: var(--brand-gradient);
-      color: var(--text-inverse);
+      color: #ffffff;
       font-size: 0.875rem;
     }
     
     .alert-modern .btn-close {
       background: none;
       border: none;
-      color: var(--text-muted);
+      color: #6b7280;
       font-size: 1.25rem;
       padding: 0.25rem;
       border-radius: var(--radius-sm);
@@ -327,15 +342,17 @@
     
     .alert-modern .btn-close:hover {
       background: rgba(0, 0, 0, 0.1);
-      color: var(--text-primary);
+      color: #374151;
+    }
+    /* Ensure Bootstrap alerts (e.g., dashboard notifications) use black text */
+    .alert {
+      color: #000000 !important;
     }
     
     /* Card System */
     .card-elevated {
-      background: var(--surface-glass);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-border);
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
       border-radius: var(--radius-xl);
       box-shadow: var(--shadow-lg);
       transition: all 0.3s var(--ease-out-cubic);
@@ -353,14 +370,14 @@
         top: 80px;
         left: 0;
         width: 100%;
-        background: rgba(255, 255, 255, 0.98);
-        backdrop-filter: var(--glass-blur);
+        background: #ffffff;
         flex-direction: column;
         padding: 2rem;
         transform: translateX(-100%);
         transition: transform 0.3s var(--ease-out-cubic);
         z-index: 999;
         box-shadow: var(--shadow-lg);
+        gap: 1rem;
       }
       
       .nav-links.active {
@@ -369,26 +386,30 @@
       
       .nav-links .app-link {
         width: 100%;
-        margin-bottom: 0.5rem;
-        text-align: center;
-        background: rgba(255, 255, 255, 0.9);
-        border: 1px solid rgba(0, 0, 0, 0.1);
+        justify-content: flex-start;
+        text-align: left;
+        background: #f9fafb;
+        border: 1px solid #e5e7eb;
+        padding: 1rem 1.5rem;
+        color: #000000 !important;
+      }
+      
+      .nav-links .app-link i {
+        color: #000000 !important;
+        margin-right: 0.75rem;
+      }
+      
+      .nav-links .app-link:hover {
+        background: #f3f4f6;
+        color: #000000 !important;
+      }
+      
+      .nav-links .app-link:hover i {
+        color: #000000 !important;
       }
       
       .mobile-menu-toggle {
         display: block;
-        background: rgba(255, 255, 255, 0.9);
-        border: 2px solid var(--brand-primary);
-        color: var(--brand-primary);
-        font-size: 1.2rem;
-        padding: 0.5rem;
-        border-radius: var(--radius-md);
-        transition: all 0.3s var(--ease-out-cubic);
-      }
-      
-      .mobile-menu-toggle:hover {
-        background: var(--brand-primary);
-        color: white;
       }
       
       .alert-system {
@@ -439,16 +460,9 @@
       color: transparent;
     }
     
-    .glass-effect {
-      background: var(--surface-glass);
-      backdrop-filter: var(--glass-blur);
-      -webkit-backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-border);
-    }
-    
     /* Loading States */
     .loading-skeleton {
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      background: linear-gradient(90deg, transparent, rgba(0,0,0,0.1), transparent);
       background-size: 200px 100%;
       background-repeat: no-repeat;
       animation: loading 1.5s infinite;
@@ -468,10 +482,14 @@
     
     /* High contrast mode support */
     @media (prefers-contrast: high) {
-      :root {
-        --shadow-lg: 0 0 0 2px currentColor;
-        --glass-bg: var(--surface-primary);
-        --glass-border: currentColor;
+      .app-nav {
+        border-bottom: 3px solid #000000;
+      }
+      
+      .app-link,
+      .app-link i {
+        color: #000000 !important;
+        font-weight: 600 !important;
       }
     }
     
@@ -505,28 +523,35 @@
         <div class="nav-links" id="navLinks">
           {% if user_role == 'admin' %}
             <a class="app-link" href="{{ url_for('admin_dashboard') }}" data-page="dashboard">
-              <i class="fas fa-tachometer-alt me-1"></i>Dashboard
+              <i class="fas fa-tachometer-alt"></i>
+              <span>Dashboard</span>
             </a>
             <a class="app-link" href="{{ url_for('admin_fleet') }}" data-page="fleet">
-              <i class="fas fa-truck me-1"></i>Fleet
+              <i class="fas fa-truck"></i>
+              <span>Fleet</span>
             </a>
             <a class="app-link" href="{{ url_for('admin_task_generation') }}" data-page="generation">
-              <i class="fas fa-cogs me-1"></i>Generation
+              <i class="fas fa-cogs"></i>
+              <span>Generation</span>
             </a>
             <a class="app-link" href="{{ url_for('admin_task_assignments') }}" data-page="assignments">
-              <i class="fas fa-tasks me-1"></i>Assignments
+              <i class="fas fa-tasks"></i>
+              <span>Assignments</span>
             </a>
             <a class="app-link" href="{{ url_for('admin_settings') }}" data-page="settings">
-              <i class="fas fa-sliders-h me-1"></i>Settings
+              <i class="fas fa-sliders-h"></i>
+              <span>Settings</span>
             </a>
           {% elif user_role == 'technician' %}
             <a class="app-link" href="{{ url_for('technician_home') }}" data-page="tasks">
-              <i class="fas fa-wrench me-1"></i>My Tasks
+              <i class="fas fa-wrench"></i>
+              <span>My Tasks</span>
             </a>
           {% endif %}
           
           <a href="{{ url_for('logout') }}" class="btn btn-logout ms-3">
-            <i class="fas fa-sign-out-alt me-1"></i>Logout
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
           </a>
         </div>
       </div>
